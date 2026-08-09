@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>IDIOM·BOOK·VOL.8 - Complete</title>
+  <style>
+    /* ===== GLOBAL RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #d4e8f7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      padding: 12px;
+      margin: 0;
+      touch-action: manipulation;
+    }
+
+    .app-wrapper {
+      max-width: 1100px;
+      width: 100%;
+      background: #F97316;
+      border-radius: 32px 32px 24px 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 0 1px #7b2fbe inset;
+      padding: 20px 24px 16px;
+      transition: all 0.2s;
+    }
+
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      border-bottom: 2px solid #7b2fbe;
+      padding-bottom: 10px;
+      gap: 10px;
+    }
+    .exam-header h1 {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 4px #00000055;
+    }
+    .exam-header .progress-badge {
+      background: linear-gradient(145deg, #2a5a7a, #1a3a5a);
+      color: #f0e9c0;
+      padding: 8px 20px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border: 1px solid #7b2fbe;
+      box-shadow: 
+        0 6px 0 #0b1a2f,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 -3px 0 #0b1a2f,
+        inset 0 2px 4px rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+      text-shadow: 0 2px 0 #0b1a2f;
+      letter-spacing: 0.5px;
+      transition: all 0.1s ease;
+      white-space: nowrap;
+    }
+    .exam-header .progress-badge:active {
+      transform: translateY(3px);
+      box-shadow: 
+        0 3px 0 #0b1a2f,
+        0 6px 12px rgba(0,0,0,0.3),
+        inset 0 -1px 0 #0b1a2f;
+    }
+    .exam-header .progress-badge.welcome-badge {
+      background: linear-gradient(145deg, #2a5a7a, #1a3a5a);
+      color: #f5d742;
+      border-color: #f5d742;
+      box-shadow: 
+        0 6px 0 #0b1a2f,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 -3px 0 #0b1a2f,
+        inset 0 2px 4px rgba(255,255,255,0.1),
+        0 0 15px rgba(245, 215, 66, 0.2);
+    }
+
+    .question-card {
+      background: #112b44;
+      border-radius: 24px;
+      padding: 20px 22px 16px;
+      margin: 8px 0 14px;
+      box-shadow: inset 0 2px 6px #00000066, 0 8px 12px #00000033;
+      border: 1px solid #7b2fbe66;
+    }
+
+    /* ===== WELCOME SCREEN ===== */
+    .welcome-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .welcome-screen .welcome-icon {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+    .welcome-screen h2 {
+      color: #f5d742;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 4px #00000055;
+    }
+    .welcome-screen p {
+      color: #e8f0fe;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+    .welcome-screen .name-input-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .welcome-screen .name-input-group input {
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 60px;
+      border: 2px solid #7b2fbe;
+      background: #0d233d;
+      color: #f0f7ff;
+      font-size: 1.2rem;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.3s;
+      text-align: center;
+      box-shadow: 0 4px 0 #0b1a2f, inset 0 2px 4px rgba(255,255,255,0.05);
+    }
+    .welcome-screen .name-input-group input:focus {
+      border-color: #f5d742;
+      box-shadow: 0 0 0 3px #f5d74244, 0 4px 0 #0b1a2f;
+    }
+    .welcome-screen .name-input-group input::placeholder {
+      color: #6a8aa8;
+      font-weight: 400;
+    }
+    .welcome-screen .mode-selector {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 8px 0 4px;
+      width: 100%;
+    }
+    .welcome-screen .mode-selector .mode-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 16px 24px;
+      border-radius: 60px;
+      border: 2px solid #7b2fbe;
+      background: #0d233d;
+      color: #b6d0e8;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      text-align: center;
+      touch-action: manipulation;
+      user-select: none;
+      position: relative;
+      transform: translateY(-3px);
+      box-shadow: 
+        0 6px 0 #0b1a2f,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.05),
+        inset 0 -3px 0 #0b1a2f;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .welcome-screen .mode-selector .mode-btn:hover {
+      background: #1a3a5a;
+      border-color: #9b4fd4;
+      transform: translateY(-3px) scale(1.01);
+    }
+    .welcome-screen .mode-selector .mode-btn:active {
+      transform: translateY(2px);
+      box-shadow: 
+        0 2px 0 #0b1a2f,
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.05),
+        inset 0 -1px 0 #0b1a2f;
+    }
+    .welcome-screen .mode-selector .mode-btn.active {
+      background: #2a5a7a;
+      border-color: #f5d742;
+      color: #f5d742;
+      box-shadow: 
+        0 6px 0 #0b1a2f,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.1),
+        inset 0 -3px 0 #0b1a2f,
+        0 0 0 2px #f5d74244;
+    }
+    .welcome-screen .mode-selector .mode-btn .mode-icon {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+    .welcome-screen .mode-selector .mode-btn .mode-label {
+      display: block;
+      font-size: 0.9rem;
+    }
+    .welcome-screen .mode-description {
+      color: #b6d0e8;
+      font-size: 0.95rem;
+      margin: 4px 0 8px;
+      min-height: 28px;
+      opacity: 0.8;
+    }
+    .welcome-screen .name-input-group .btn-start {
+      min-width: 200px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 28px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #ffffff;
+      transition: all 0.1s ease;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 52px;
+      justify-content: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      position: relative;
+      transform: translateY(-3px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .btn:active {
+      transform: translateY(2px);
+    }
+    .btn-start {
+      background: linear-gradient(145deg, #3a9a5a, #2a7a4a);
+      color: #ffffff;
+      box-shadow: 
+        0 6px 0 #1a5a2e,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.2),
+        inset 0 -3px 0 #124d24;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      font-size: 1.3rem;
+      padding: 18px 48px;
+    }
+    .btn-start:active {
+      transform: translateY(2px);
+      box-shadow: 
+        0 2px 0 #1a5a2e,
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.15),
+        inset 0 -1px 0 #124d24;
+    }
+    .btn-success {
+      background: linear-gradient(145deg, #3a9a5a, #2a7a4a);
+      color: #ffffff;
+      box-shadow: 
+        0 6px 0 #1a5a2e,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.2),
+        inset 0 -3px 0 #124d24;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+    .btn-success:active {
+      transform: translateY(2px);
+      box-shadow: 
+        0 2px 0 #1a5a2e,
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.15),
+        inset 0 -1px 0 #124d24;
+    }
+    .btn-danger {
+      background: linear-gradient(145deg, #3a7aaa, #2a5a8a);
+      color: #ffffff;
+      box-shadow: 
+        0 6px 0 #1a4a6a,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.2),
+        inset 0 -3px 0 #123a5a;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+    .btn-danger:active {
+      transform: translateY(2px);
+      box-shadow: 
+        0 2px 0 #1a4a6a,
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.15),
+        inset 0 -1px 0 #123a5a;
+    }
+    .btn-warning {
+      background: linear-gradient(145deg, #d4961a, #b8860b);
+      color: #ffffff;
+      box-shadow: 
+        0 6px 0 #6b4f0a,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.2),
+        inset 0 -3px 0 #4a3506;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+    .btn-warning:active {
+      transform: translateY(2px);
+      box-shadow: 
+        0 2px 0 #6b4f0a,
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.15),
+        inset 0 -1px 0 #4a3506;
+    }
+    .btn-primary {
+      background: linear-gradient(145deg, #f5d742, #d4b830);
+      color: #0b1a2f;
+      box-shadow: 
+        0 6px 0 #a77d1a,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.3),
+        inset 0 -3px 0 #8a6615;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+    }
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 
+        0 2px 0 #a77d1a,
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.2),
+        inset 0 -1px 0 #8a6615;
+    }
+    .btn-secondary {
+      background: linear-gradient(145deg, #f5d742, #d4b830);
+      color: #0b1a2f;
+      box-shadow: 
+        0 6px 0 #a77d1a,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.3),
+        inset 0 -3px 0 #8a6615;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+    }
+    .btn-secondary:active {
+      transform: translateY(2px);
+      box-shadow: 
+        0 2px 0 #a77d1a,
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.2),
+        inset 0 -1px 0 #8a6615;
+    }
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      transform: translateY(0px);
+      box-shadow: 
+        0 2px 0 #a77d1a,
+        0 4px 8px rgba(0,0,0,0.2);
+      cursor: not-allowed;
+    }
+    .btn-exam {
+      background: linear-gradient(145deg, #3a7aaa, #2a5a8a);
+      color: #ffffff;
+      box-shadow: 
+        0 6px 0 #1a4a6a,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.2),
+        inset 0 -3px 0 #123a5a;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    }
+    .btn-exam:active {
+      transform: translateY(2px);
+      box-shadow: 
+        0 2px 0 #1a4a6a,
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.15),
+        inset 0 -1px 0 #123a5a;
+    }
+
+    .footer {
+      margin-top: 20px;
+      border-top: 1px solid #7b2fbe66;
+      padding-top: 14px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      color: #000000;
+      font-size: 1rem;
+      font-weight: 700;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+      text-align: center;
+    }
+    .footer .rights {
+      color: #000000;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== HIDE CONTENT ===== */
+    .hidden-content {
+      display: none !important;
+    }
+    .active-content {
+      display: block !important;
+    }
+
+    /* ===== TEST MODE STYLES ===== */
+    .question-number {
+      color: #f5d742;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      padding-left: 4px;
+      text-shadow: 0 2px 4px #00000055;
+      letter-spacing: 0.5px;
+    }
+    .question-text {
+      color: #f0f7ff;
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      padding-left: 6px;
+      border-left: 6px solid #7b2fbe;
+      padding-left: 16px;
+    }
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .option-item {
+      background: #1b3753;
+      border-radius: 50px;
+      padding: 12px 18px;
+      color: #e8f0fe;
+      font-size: 1.05rem;
+      font-weight: 500;
+      border: 2px solid #4a2a6a;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 3px 0 #0b1a2f;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .option-item:hover:not(.submitted) {
+      background: #264e72;
+      border-color: #9b4fd4;
+      transform: scale(1.01);
+    }
+    .option-item:active:not(.submitted) {
+      transform: scale(0.98);
+    }
+    .option-item.selected {
+      background: #2a5a7a;
+      border-color: #9b4fd4;
+      box-shadow: 0 0 0 2px #9b4fd488;
+    }
+    .option-item.selected-correct {
+      background: #1f6d3b;
+      border-color: #b3e6b3;
+      color: white;
+      box-shadow: 0 0 0 2px #b3e6b3;
+    }
+    .option-item.selected-wrong {
+      background: #7a2e3a;
+      border-color: #ff9e9e;
+      color: white;
+      box-shadow: 0 0 0 2px #ff9e9e;
+    }
+    .option-item.submitted {
+      cursor: default;
+      opacity: 0.85;
+    }
+    .option-item .letter {
+      background: #f5d742;
+      border-radius: 40px;
+      padding: 0 14px;
+      font-weight: 700;
+      color: #0b1a2f;
+      font-size: 1.1rem;
+      min-width: 30px;
+      text-align: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 -2px 0 #b8941a;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 6px 0 10px;
+      justify-content: center;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      align-items: center;
+    }
+
+    .analysis-panel {
+      background: #0d233d;
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin: 14px 0 12px;
+      border-left: 6px solid #7b2fbe;
+      color: #e6f0fa;
+      box-shadow: inset 0 0 0 1px #7b2fbe66;
+    }
+    .analysis-panel h4 {
+      color: #f5d742;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .analysis-step {
+      background: #132d47;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin: 8px 0;
+      border-left: 4px solid #7b2fbe66;
+    }
+    .analysis-step strong {
+      color: #f5e56b;
+      font-weight: 700;
+      display: inline-block;
+      min-width: 100px;
+      font-size: 1.05rem;
+    }
+    .analysis-step .step-text {
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #f0f7ff;
+      margin-top: 4px;
+    }
+    .analysis-step .ref {
+      background: #1e3f5b;
+      padding: 2px 14px;
+      border-radius: 30px;
+      color: #c9def5;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-top: 6px;
+      border: 1px solid #7b2fbe44;
+    }
+    .key-hint {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-left: 4px;
+    }
+
+    .mistake-list {
+      background: #1a2f47;
+      border-radius: 16px;
+      padding: 10px 16px;
+      margin: 10px 0;
+      max-height: 200px;
+      overflow-y: auto;
+      color: #f0f7ff;
+      border: 1px solid #7b2fbe44;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mistake-item {
+      padding: 6px 8px;
+      border-bottom: 1px solid #7b2fbe33;
+      font-size: 0.95rem;
+    }
+    .mistake-item .correct-answer {
+      color: #a3e0a3;
+      font-weight: 700;
+    }
+
+    #examResultArea {
+      border: 1px solid #7b2fbe66;
+      background: #0d233d;
+      border-radius: 24px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+    #examResultArea h3 {
+      color: #f5d742;
+      font-size: 1.4rem;
+    }
+
+    /* ===== PERFORMANCE RATING STYLES ===== */
+    .performance-rating {
+      padding: 16px 20px;
+      border-radius: 20px;
+      margin: 12px 0;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border: 2px solid transparent;
+    }
+    .performance-rating .rating-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .performance-rating .rating-label {
+      font-size: 1.4rem;
+    }
+    .performance-rating .rating-sub {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+    .rating-perfect {
+      background: linear-gradient(145deg, #1a5a2e, #0d3d1e);
+      color: #a3e0a3;
+      border-color: #a3e0a3;
+    }
+    .rating-excellent {
+      background: linear-gradient(145deg, #1a4a6a, #0d2d4a);
+      color: #7ec8e3;
+      border-color: #7ec8e3;
+    }
+    .rating-good {
+      background: linear-gradient(145deg, #4a4a1a, #2d2d0d);
+      color: #e3d47e;
+      border-color: #e3d47e;
+    }
+    .rating-passed {
+      background: linear-gradient(145deg, #3a6a1a, #1a3a0d);
+      color: #8cc87e;
+      border-color: #8cc87e;
+    }
+    .rating-failed {
+      background: linear-gradient(145deg, #6a2a2a, #3d0d0d);
+      color: #e37e7e;
+      border-color: #e37e7e;
+    }
+
+    .pass-status {
+      display: inline-block;
+      padding: 4px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-top: 6px;
+    }
+    .pass-status.passed {
+      background: #1f5d3b;
+      color: #a3e0a3;
+      border: 1px solid #a3e0a3;
+    }
+    .pass-status.failed {
+      background: #5d2a2a;
+      color: #e3a0a0;
+      border: 1px solid #e3a0a0;
+    }
+
+    /* ===== POPUP ===== */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+    .popup-overlay.active {
+      display: flex;
+    }
+    .popup-content {
+      background: linear-gradient(145deg, #1a3a5a, #0d233d);
+      border-radius: 32px;
+      padding: 40px 48px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      border: 2px solid #f5d742;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 0 1px #7b2fbe inset;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .popup-content .popup-icon {
+      font-size: 4.5rem;
+      margin-bottom: 10px;
+    }
+    .popup-content h2 {
+      color: #f5d742;
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 4px #00000055;
+    }
+    .popup-content p {
+      color: #e8f0fe;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+    .popup-content .score-display {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #a3e0a3;
+      margin: 12px 0;
+      text-shadow: 0 2px 8px rgba(163, 224, 163, 0.3);
+    }
+    .popup-content .score-display .total {
+      color: #f5d742;
+    }
+    .popup-content .popup-rating {
+      font-size: 1.4rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 30px;
+      display: inline-block;
+      margin: 8px 0;
+    }
+    .btn-finish {
+      background: linear-gradient(145deg, #f5d742, #d4b830);
+      color: #0b1a2f;
+      box-shadow: 
+        0 6px 0 #a77d1a,
+        0 8px 16px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.3),
+        inset 0 -3px 0 #8a6615;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.3);
+      font-size: 1.2rem;
+      padding: 16px 40px;
+      border: none;
+      border-radius: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.1s ease;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 52px;
+      justify-content: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      transform: translateY(-3px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .btn-finish:active {
+      transform: translateY(2px);
+      box-shadow: 
+        0 2px 0 #a77d1a,
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 1px 2px rgba(255,255,255,0.2),
+        inset 0 -1px 0 #8a6615;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ===== MOBILE AUDIO OVERLAY ===== */
+    #audioOverlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    #audioOverlay.show {
+      display: flex;
+    }
+    #audioOverlay .overlay-content {
+      background: linear-gradient(145deg, #1a3a5a, #0d233d);
+      padding: 40px 30px;
+      border-radius: 32px;
+      max-width: 380px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      border: 2px solid #f5d742;
+    }
+    #audioOverlay .overlay-icon {
+      font-size: 4rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+    #audioOverlay h3 {
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+      color: #f5d742;
+    }
+    #audioOverlay p {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      line-height: 1.6;
+      color: #e8f0fe;
+    }
+    #audioOverlay .enable-btn {
+      margin-top: 20px;
+      background: #f5d742;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 30px;
+      font-weight: 700;
+      color: #0b1a2f;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 0 #c9a820;
+      touch-action: manipulation;
+      border: 1px solid #e8c83a;
+    }
+    #audioOverlay .enable-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #c9a820;
+    }
+
+    /* ===== REVIEW MODE IDIOM NUMBER ===== */
+    .review-idiom-number {
+      color: #b6d0e8;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 6px;
+      background: #0d233d;
+      padding: 4px 16px;
+      border-radius: 30px;
+      display: inline-block;
+      border: 1px solid #7b2fbe44;
+    }
+
+    /* ===== AUDIO PLAYING LOCK INDICATOR ===== */
+    .audio-playing-indicator {
+      display: none;
+      color: #f5d742;
+      font-size: 0.8rem;
+      background: #0d233d;
+      padding: 2px 14px;
+      border-radius: 30px;
+      border: 1px solid #f5d742;
+      animation: pulse-glow 1s ease-in-out infinite;
+      margin-left: 8px;
+    }
+    .audio-playing-indicator.active {
+      display: inline-block;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; box-shadow: 0 0 5px #f5d742; }
+      50% { opacity: 0.6; box-shadow: 0 0 15px #f5d742; }
+    }
+
+    .nav-btn.audio-locked {
+      opacity: 0.4 !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+    }
+
+    /* ===== IMAGE ZOOM - CURSOR STYLES ===== */
+    .image-wrapper img.zoomable {
+      cursor: grab;
+    }
+    .image-wrapper img.zoomable:active {
+      cursor: grabbing;
+    }
+    .image-wrapper img.zoomed {
+      cursor: grab;
+    }
+    .image-wrapper img.zoomed:active {
+      cursor: grabbing;
+    }
+
+    /* ===== TOUCH DRAG INDICATOR ===== */
+    .image-wrapper.touch-dragging {
+      cursor: grabbing !important;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .app-wrapper {
+        padding: 14px 16px 12px;
+        border-radius: 24px 24px 18px 18px;
+      }
+      .exam-header h1 {
+        font-size: 1.2rem;
+      }
+      .exam-header .progress-badge {
+        font-size: 1rem;
+        padding: 6px 14px;
+        border-radius: 12px;
+      }
+      .question-card {
+        padding: 16px 16px 14px;
+        border-radius: 18px;
+      }
+      .question-number {
+        font-size: 1.4rem;
+      }
+      .question-text {
+        font-size: 1.1rem;
+        padding-left: 12px;
+        border-left-width: 5px;
+      }
+      .option-item {
+        padding: 10px 14px;
+        font-size: 0.95rem;
+        border-radius: 40px;
+      }
+      .option-item .letter {
+        font-size: 0.95rem;
+        min-width: 26px;
+        padding: 0 10px;
+      }
+      .btn {
+        padding: 12px 18px;
+        font-size: 0.95rem;
+        min-height: 44px;
+        border-radius: 14px;
+      }
+      .welcome-screen h2 {
+        font-size: 1.8rem;
+      }
+      .welcome-screen .mode-selector .mode-btn {
+        min-width: 100px;
+        padding: 12px 16px;
+        font-size: 1rem;
+        box-shadow: 
+          0 4px 0 #0b1a2f,
+          0 6px 12px rgba(0,0,0,0.3),
+          inset 0 1px 3px rgba(255,255,255,0.05),
+          inset 0 -2px 0 #0b1a2f;
+        transform: translateY(-2px);
+      }
+      .welcome-screen .mode-selector .mode-btn:active {
+        transform: translateY(2px);
+        box-shadow: 
+          0 2px 0 #0b1a2f,
+          0 3px 6px rgba(0,0,0,0.3),
+          inset 0 1px 2px rgba(255,255,255,0.05),
+          inset 0 -1px 0 #0b1a2f;
+      }
+      .welcome-screen .mode-selector .mode-btn .mode-icon {
+        font-size: 1.4rem;
+      }
+      .popup-content {
+        padding: 30px 24px;
+      }
+      .popup-content h2 {
+        font-size: 1.6rem;
+      }
+      .popup-content .score-display {
+        font-size: 2.4rem;
+      }
+      .performance-rating {
+        font-size: 1.3rem;
+        padding: 12px 16px;
+      }
+      .performance-rating .rating-icon {
+        font-size: 2.4rem;
+      }
+      .performance-rating .rating-label {
+        font-size: 1.2rem;
+      }
+      .audio-playing-indicator {
+        font-size: 0.7rem;
+        padding: 1px 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 6px;
+      }
+      .app-wrapper {
+        padding: 10px 10px 10px;
+        border-radius: 18px 18px 14px 14px;
+      }
+      .exam-header h1 {
+        font-size: 1rem;
+      }
+      .exam-header .progress-badge {
+        font-size: 0.85rem;
+        padding: 4px 12px;
+        border-radius: 10px;
+      }
+      .question-card {
+        padding: 12px 12px 12px;
+        border-radius: 14px;
+      }
+      .question-number {
+        font-size: 1.2rem;
+      }
+      .question-text {
+        font-size: 0.95rem;
+        padding-left: 10px;
+        border-left-width: 4px;
+        margin-bottom: 12px;
+      }
+      .options-grid {
+        gap: 8px;
+      }
+      .option-item {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        border-radius: 30px;
+        gap: 8px;
+        border-width: 1.5px;
+        box-shadow: 0 2px 0 #0b1a2f;
+      }
+      .option-item .letter {
+        font-size: 0.8rem;
+        min-width: 22px;
+        padding: 0 8px;
+        border-radius: 30px;
+      }
+      .btn-row .btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        min-height: 38px;
+        min-width: 70px;
+        border-radius: 12px;
+      }
+      .btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        min-height: 38px;
+        border-radius: 12px;
+      }
+      .btn-group .btn {
+        padding: 8px 10px;
+        font-size: 0.75rem;
+        min-height: 34px;
+        min-width: 60px;
+        border-radius: 10px;
+      }
+      .footer {
+        font-size: 0.7rem;
+      }
+      .welcome-screen h2 {
+        font-size: 1.4rem;
+      }
+      .welcome-screen .mode-selector {
+        flex-direction: column;
+        align-items: center;
+      }
+      .welcome-screen .mode-selector .mode-btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 10px 14px;
+        font-size: 0.9rem;
+        box-shadow: 
+          0 3px 0 #0b1a2f,
+          0 4px 8px rgba(0,0,0,0.3),
+          inset 0 1px 2px rgba(255,255,255,0.05),
+          inset 0 -2px 0 #0b1a2f;
+        transform: translateY(-1.5px);
+      }
+      .welcome-screen .mode-selector .mode-btn:active {
+        transform: translateY(2px);
+        box-shadow: 
+          0 1px 0 #0b1a2f,
+          0 2px 4px rgba(0,0,0,0.3),
+          inset 0 1px 2px rgba(255,255,255,0.05),
+          inset 0 -1px 0 #0b1a2f;
+      }
+      .welcome-screen .mode-selector .mode-btn .mode-icon {
+        font-size: 1.2rem;
+      }
+      .btn-start {
+        font-size: 1rem;
+        padding: 12px 28px;
+        min-height: 44px;
+      }
+      .popup-content {
+        padding: 24px 16px;
+      }
+      .popup-content h2 {
+        font-size: 1.3rem;
+      }
+      .popup-content .score-display {
+        font-size: 2rem;
+      }
+      .popup-content .popup-icon {
+        font-size: 3.5rem;
+      }
+      .btn-finish {
+        font-size: 0.9rem;
+        padding: 12px 24px;
+        min-height: 40px;
+      }
+      .key-hint {
+        display: none;
+      }
+      .analysis-step strong {
+        font-size: 0.85rem;
+        min-width: 70px;
+        display: block;
+      }
+      .analysis-step .step-text {
+        font-size: 0.85rem;
+      }
+      .mistake-item {
+        font-size: 0.75rem;
+        padding: 3px 4px;
+      }
+      #examResultArea h3 {
+        font-size: 1rem;
+      }
+      .mistake-list {
+        max-height: 120px;
+        padding: 6px 10px;
+        border-radius: 12px;
+      }
+      .performance-rating {
+        font-size: 1.1rem;
+        padding: 10px 12px;
+      }
+      .performance-rating .rating-icon {
+        font-size: 2rem;
+      }
+      .performance-rating .rating-label {
+        font-size: 1rem;
+      }
+      .performance-rating .rating-sub {
+        font-size: 0.8rem;
+      }
+      .pass-status {
+        font-size: 0.9rem;
+        padding: 2px 14px;
+      }
+      #audioOverlay .overlay-content {
+        padding: 30px 20px;
+        margin: 20px;
+      }
+      #audioOverlay .overlay-icon {
+        font-size: 3rem;
+      }
+      #audioOverlay h3 {
+        font-size: 1.1rem;
+      }
+      #audioOverlay p {
+        font-size: 0.85rem;
+      }
+      #audioOverlay .enable-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+      }
+      .audio-playing-indicator {
+        font-size: 0.6rem;
+        padding: 1px 8px;
+        margin-left: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-wrapper" id="app">
+  <!-- HEADER -->
+  <div class="exam-header">
+    <h1>📘 IDIOM·BOOK·VOL.8</h1>
+    <div class="progress-badge welcome-badge" id="progressBadge">📚 Ready</div>
+  </div>
+
+  <!-- ===== WELCOME SCREEN ===== -->
+  <div class="question-card" id="welcomeScreen">
+    <div class="welcome-screen">
+      <div class="welcome-icon">📚</div>
+      <h2>Welcome!</h2>
+      <p>Please enter your name and choose your mode.</p>
+      <div class="name-input-group">
+        <input type="text" id="userNameInput" placeholder="Enter your name..." maxlength="50" autofocus>
+        
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="review" id="modeReview">
+            <span class="mode-icon">📖</span>
+            <span class="mode-label">Review First</span>
+          </button>
+          <button class="mode-btn" data-mode="test" id="modeTest">
+            <span class="mode-icon">📝</span>
+            <span class="mode-label">Take Test</span>
+          </button>
+        </div>
+        <div class="mode-description" id="modeDescription">📖 Browse all 50 idioms with images, audio, and context.</div>
+        
+        <button class="btn btn-start" id="startBtn">🚀 Start</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== REVIEW MODE (FLIPBOOK) ===== -->
+  <div class="question-card hidden-content" id="reviewContainer">
+    <div id="reviewBookContent">
+      <!-- The flipbook will be injected here -->
+    </div>
+  </div>
+
+  <!-- ===== TEST MODE ===== -->
+  <div class="question-card hidden-content" id="testContainer">
+    <div class="question-number" id="questionNumber">Question #1</div>
+    <div class="question-text" id="questionText">What does the idiom mean?</div>
+    <div class="options-grid" id="optionsContainer"></div>
+
+    <div class="btn-row" id="btnRow">
+      <button class="btn btn-success" id="submitAnswerBtn">✅ Submit Answer</button>
+      <button class="btn btn-warning" id="resetBtn">🔄 Reset</button>
+    </div>
+
+    <div class="analysis-panel" id="analysisPanel" style="display: none;">
+      <h4>🔍 STEP-BY-STEP ANALYSIS <small>· CSE style</small></h4>
+      <div id="analysisContent"></div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-secondary" id="prevBtn" disabled>◀ PREV <span class="key-hint">[←]</span></button>
+      <button class="btn btn-primary" id="nextBtn">NEXT <span class="key-hint">[→]</span></button>
+    </div>
+  </div>
+
+  <div id="examResultArea" style="display: none;"></div>
+
+  <div class="footer">
+    <span class="rights">CSN - Christopher S. Naputo Reviewer: All Rights Reserved</span>
+  </div>
+</div>
+
+<!-- ===== MOBILE AUDIO OVERLAY ===== -->
+<div id="audioOverlay" class="show">
+  <div class="overlay-content">
+    <span class="overlay-icon">🔊</span>
+    <h3>Tap to Enable Audio</h3>
+    <p>Your browser requires a tap to activate text-to-speech. Tap the button below to enable audio for this app.</p>
+    <button class="enable-btn" onclick="enableAudioAndClose()">🔊 Enable Audio</button>
+  </div>
+</div>
+
+<!-- ===== CONGRATULATIONS POPUP ===== -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-content">
+    <div class="popup-icon">🎉</div>
+    <h2>Congratulations!</h2>
+    <p id="popupName">Hey, John!</p>
+    <p>You have completed the test!</p>
+    <div class="score-display">
+      <span id="popupScore">50</span><span class="total"> / 50</span>
+    </div>
+    <div id="popupRating" class="popup-rating" style="background: #1f5d3b; color: #a3e0a3;">⭐ PERFECT!</div>
+    <p style="font-size: 1rem; color: #b6d0e8; margin-top: 4px;">Passing Score: 40/50 (80%)</p>
+    <button class="btn-finish" id="finishBtn">🏆 View Results</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ===== IDIOM DATA (50 items) with FULL TEXT for audio =====
+    const idioms = [
+      { id: 351, phrase: "BLACK AND BLUE", meaning: "Covered in bruises; physically beaten or injured.", filename: "351. BLACK AND BLUE.png", context: "After the fall, his arm was black and blue. The context shows visible bruises from an injury.", fullText: "Black and blue. Meaning: Covered in bruises; physically beaten or injured. Example: After the fall, his arm was black and blue. Think of it like this: The skin turns dark like a bruise. When to use: Use this when describing bruising or injury." },
+      { id: 352, phrase: "BLACK EYE", meaning: "A bruise around the eye; also means damage to one's reputation.", filename: "352. BLACK EYE.png", context: "He got a black eye from the fight. The context shows physical injury or reputational damage.", fullText: "Black eye. Meaning: A bruise around the eye; also means damage to one's reputation. Example: He got a black eye from the fight. Think of it like this: A visible mark that shows injury or shame. When to use: Use this when describing physical injury or reputational harm." },
+      { id: 353, phrase: "BLACK HUMOR", meaning: "A grim or macabre type of humor that deals with serious subjects.", filename: "353. BLACK HUMOR.png", context: "His black humor often makes people uncomfortable. The context shows humor that deals with dark subjects.", fullText: "Black humor. Meaning: A grim or macabre type of humor that deals with serious subjects. Example: His black humor often makes people uncomfortable. Think of it like this: Laughing at things that are normally serious. When to use: Use this when describing dark comedy." },
+      { id: 354, phrase: "BLACK MAGIC", meaning: "Magic used for evil purposes; supernatural powers for harm.", filename: "354. BLACK MAGIC.png", context: "The villagers feared the use of black magic. The context shows supernatural powers used for evil.", fullText: "Black magic. Meaning: Magic used for evil purposes; supernatural powers for harm. Example: The villagers feared the use of black magic. Think of it like this: Dark forces used to cause harm. When to use: Use this when describing evil supernatural practices." },
+      { id: 355, phrase: "BLACK MOOD", meaning: "A state of depression or extreme sadness.", filename: "355. BLACK MOOD.png", context: "He's been in a black mood since the bad news. The context shows a period of deep sadness.", fullText: "Black mood. Meaning: A state of depression or extreme sadness. Example: He's been in a black mood since the bad news. Think of it like this: Darkness that clouds your emotions. When to use: Use this when someone is very sad." },
+      { id: 356, phrase: "BLACK MARK", meaning: "A mark or stain on one's reputation; a negative record.", filename: "356. BLACK MARK.png", context: "The scandal left a black mark on his career. The context shows a blemish on someone's record.", fullText: "Black mark. Meaning: A mark or stain on one's reputation; a negative record. Example: The scandal left a black mark on his career. Think of it like this: A stain that's hard to remove. When to use: Use this when reputation is damaged." },
+      { id: 357, phrase: "BLACK SPOT", meaning: "A place where something bad frequently happens; a dangerous area.", filename: "357. BLACK SPOT.png", context: "That intersection is a black spot for car accidents. The context shows a place where trouble often occurs.", fullText: "Black spot. Meaning: A place where something bad frequently happens; a dangerous area. Example: That intersection is a black spot for car accidents. Think of it like this: A danger zone marked in black. When to use: Use this for accident-prone areas." },
+      { id: 358, phrase: "BLACK BOOK", meaning: "A list of people who are in trouble or disfavor; a record of offenses.", filename: "358. BLACK BOOK.png", context: "He's in the teacher's black book for cheating. The context shows someone being on a list of offenders.", fullText: "Black book. Meaning: A list of people who are in trouble or disfavor; a record of offenses. Example: He's in the teacher's black book for cheating. Think of it like this: A book that keeps track of wrongdoers. When to use: Use this when someone is being watched." },
+      { id: 359, phrase: "BLUE MOON", meaning: "A rare occurrence; something that happens very infrequently.", filename: "359. BLUE MOON.png", context: "He visits us once in a blue moon. The context shows something that happens very rarely.", fullText: "Blue moon. Meaning: A rare occurrence; something that happens very infrequently. Example: He visits us once in a blue moon. Think of it like this: A blue moon is a rare astronomical event. When to use: Use this when something happens rarely." },
+      { id: 360, phrase: "BLACK DAY", meaning: "A day marked by tragedy or misfortune.", filename: "360. BLACK DAY.png", context: "It was a black day for the nation. The context shows a day of great sadness or disaster.", fullText: "Black day. Meaning: A day marked by tragedy or misfortune. Example: It was a black day for the nation. Think of it like this: A day so dark it's remembered for tragedy. When to use: Use this for days of national or personal tragedy." },
+      { id: 361, phrase: "BLACK DOG", meaning: "A metaphor for depression or deep sadness.", filename: "361. BLACK DOG.png", context: "He's been struggling with the black dog for years. The context shows a person dealing with depression.", fullText: "Black dog. Meaning: A metaphor for depression or deep sadness. Example: He's been struggling with the black dog for years. Think of it like this: A dark, heavy presence that follows you. When to use: Use this when referring to depression." },
+      { id: 362, phrase: "BLACK HEART", meaning: "A person who is cruel, evil, or heartless.", filename: "362. BLACK HEART.png", context: "Only someone with a black heart could do that. The context shows a person without compassion.", fullText: "Black heart. Meaning: A person who is cruel, evil, or heartless. Example: Only someone with a black heart could do that. Think of it like this: A heart so dark it cannot feel love. When to use: Use this for cruel people." },
+      { id: 363, phrase: "POT CALLING THE KETTLE BLACK", meaning: "Accusing someone of a fault you also have; hypocrisy.", filename: "363. POT CALLING THE KETTLE BLACK.png", context: "He's calling me lazy—that's the pot calling the kettle black! The context shows hypocrisy in accusation.", fullText: "Pot calling the kettle black. Meaning: Accusing someone of a fault you also have; hypocrisy. Example: He's calling me lazy—that's the pot calling the kettle black! Think of it like this: Both are black, so one can't blame the other. When to use: Use this when someone is being hypocritical." },
+      { id: 364, phrase: "NOT AS BLACK AND WHITE AS IT SEEMS", meaning: "A situation is more complex than it appears; not simple.", filename: "364. NOT AS BLACK AND WHITE AS IT SEEMS.png", context: "The issue is not as black and white as it seems. The context shows a complex problem with many sides.", fullText: "Not as black and white as it seems. Meaning: A situation is more complex than it appears; not simple. Example: The issue is not as black and white as it seems. Think of it like this: There are shades of gray beyond just two choices. When to use: Use this for complex issues." },
+      { id: 365, phrase: "BLACK SHEEP", meaning: "A person who is considered the odd one out in a family or group.", filename: "365. BLACK SHEEP.png", context: "He's the black sheep of the family. The context shows someone who doesn't fit in.", fullText: "Black sheep. Meaning: A person who is considered the odd one out in a family or group. Example: He's the black sheep of the family. Think of it like this: In a flock of white sheep, one is different. When to use: Use this for misfits or outcasts." },
+      { id: 366, phrase: "BLACK MARK AGAINST SOMEONE", meaning: "A negative mark on someone's record or reputation.", filename: "366. BLACK MARK AGAINST SOMEONE.png", context: "His criminal record is a black mark against him. The context shows a stain on someone's history.", fullText: "Black mark against someone. Meaning: A negative mark on someone's record or reputation. Example: His criminal record is a black mark against him. Think of it like this: A permanent stain that follows you. When to use: Use this when someone has a negative record." },
+      { id: 367, phrase: "BLACK MARK ON ONE'S RECORD", meaning: "A negative entry in someone's employment or personal history.", filename: "367. BLACK MARK ON ONE'S RECORD.png", context: "The suspension is a black mark on his record. The context shows a negative employment history.", fullText: "Black mark on one's record. Meaning: A negative entry in someone's employment or personal history. Example: The suspension is a black mark on his record. Think of it like this: A stain that's part of your history. When to use: Use this for disciplinary or legal records." },
+      { id: 368, phrase: "BLACK EYE FOR ONE'S REPUTATION", meaning: "Damage to someone's good name or standing.", filename: "368. BLACK EYE FOR ONE'S REPUTATION.png", context: "The scandal was a black eye for his reputation. The context shows harm to someone's good standing.", fullText: "Black eye for one's reputation. Meaning: Damage to someone's good name or standing. Example: The scandal was a black eye for his reputation. Think of it like this: A visible bruise on your good name. When to use: Use this when reputation is harmed." },
+      { id: 369, phrase: "BLACK MOOD DESCEND ON SOMEONE", meaning: "A sudden onset of depression or sadness.", filename: "369. BLACK MOOD DESCEND ON SOMEONE.png", context: "A black mood descended on him after the news. The context shows a sudden wave of sadness.", fullText: "Black mood descend on someone. Meaning: A sudden onset of depression or sadness. Example: A black mood descended on him after the news. Think of it like this: A dark cloud that suddenly covers you. When to use: Use this for sudden depression." },
+      { id: 370, phrase: "SING THE BLUES", meaning: "To complain or express sadness; to lament.", filename: "370. SING THE BLUES.png", context: "He's always singing the blues about his job. The context shows someone who constantly complains.", fullText: "Sing the blues. Meaning: To complain or express sadness; to lament. Example: He's always singing the blues about his job. Think of it like this: A sad song that expresses your misery. When to use: Use this when someone is always complaining." },
+      { id: 371, phrase: "SEE RED", meaning: "To become extremely angry; to lose control.", filename: "371. SEE RED.png", context: "He saw red when he heard the insult. The context shows someone becoming very angry.", fullText: "See red. Meaning: To become extremely angry; to lose control. Example: He saw red when he heard the insult. Think of it like this: Your vision turns red with rage. When to use: Use this for uncontrollable anger." },
+      { id: 372, phrase: "BLUE RIBBON", meaning: "A mark of excellence; first place; the best.", filename: "372. BLUE RIBBON.png", context: "Her project won the blue ribbon at the fair. The context shows being the best.", fullText: "Blue ribbon. Meaning: A mark of excellence; first place; the best. Example: Her project won the blue ribbon at the fair. Think of it like this: A blue ribbon symbolizes achievement and honor. When to use: Use this for best performance." },
+      { id: 373, phrase: "PAINT THE TOWN RED", meaning: "To go out and have a great time; to party wildly.", filename: "373. PAINT THE TOWN RED.png", context: "We're going to paint the town red tonight. The context shows going out to celebrate and have fun.", fullText: "Paint the town red. Meaning: To go out and have a great time; to party wildly. Example: We're going to paint the town red tonight. Think of it like this: Red is the color of excitement and passion. When to use: Use this for big celebrations." },
+      { id: 374, phrase: "ROLL OUT THE RED CARPET", meaning: "To give someone a very special welcome.", filename: "374. ROLL OUT THE RED CARPET.png", context: "They rolled out the red carpet for the visiting dignitaries. The context shows welcoming someone with great honor.", fullText: "Roll out the red carpet. Meaning: To give someone a very special welcome. Example: They rolled out the red carpet for the visiting dignitaries. Think of it like this: A red carpet is for honored guests. When to use: Use this when giving VIP treatment." },
+      { id: 375, phrase: "A RED HERRING", meaning: "A misleading clue or piece of information; a distraction.", filename: "375. A RED HERRING.png", context: "The detective realized the clue was a red herring. The context shows a false lead that distracts.", fullText: "A red herring. Meaning: A misleading clue or piece of information; a distraction. Example: The detective realized the clue was a red herring. Think of it like this: Something that sends you in the wrong direction. When to use: Use this for misleading information." },
+      { id: 376, phrase: "IN THE RED", meaning: "Owing money; in debt; losing money.", filename: "376. IN THE RED.png", context: "The company has been in the red for three quarters. The context shows financial losses.", fullText: "In the red. Meaning: Owing money; in debt; losing money. Example: The company has been in the red for three quarters. Think of it like this: Red ink shows losses on a balance sheet. When to use: Use this for financial loss." },
+      { id: 377, phrase: "OUT OF THE RED", meaning: "No longer in debt; financially stable.", filename: "377. OUT OF THE RED.png", context: "After years of losses, the company is finally out of the red. The context shows financial recovery.", fullText: "Out of the red. Meaning: No longer in debt; financially stable. Example: After years of losses, the company is finally out of the red. Think of it like this: Moving from loss to profit. When to use: Use this when financial recovery occurs." },
+      { id: 378, phrase: "LIKE A RED RAG TO A BULL", meaning: "Something that is guaranteed to provoke anger or a strong reaction.", filename: "378. LIKE A RED RAG TO A BULL.png", context: "His comments were like a red rag to a bull. The context shows something that provokes anger.", fullText: "Like a red rag to a bull. Meaning: Something that is guaranteed to provoke anger or a strong reaction. Example: His comments were like a red rag to a bull. Think of it like this: Bulls charge at red objects. When to use: Use this for things that provoke anger." },
+      { id: 379, phrase: "BLACKMAIL", meaning: "To demand money or favors from someone by threatening to reveal secrets.", filename: "379. BLACKMAIL.png", context: "He tried to blackmail his boss with secret information. The context shows extortion through threats.", fullText: "Blackmail. Meaning: To demand money or favors from someone by threatening to reveal secrets. Example: He tried to blackmail his boss with secret information. Think of it like this: Using secrets as a weapon. When to use: Use this for extortion and threats." },
+      { id: 380, phrase: "BLACKLIST", meaning: "A list of people or organizations who are considered untrustworthy.", filename: "380. BLACKLIST.png", context: "He was put on the blacklist for fraud. The context shows being banned or excluded.", fullText: "Blacklist. Meaning: A list of people or organizations who are considered untrustworthy. Example: He was put on the blacklist for fraud. Think of it like this: A list of people to be avoided. When to use: Use this for being banned or excluded." },
+      { id: 381, phrase: "BLACK TIE", meaning: "Formal dress code requiring a black bow tie and tuxedo.", filename: "381. BLACK TIE.png", context: "The invitation says black tie required. The context shows a formal event.", fullText: "Black tie. Meaning: Formal dress code requiring a black bow tie and tuxedo. Example: The invitation says black tie required. Think of it like this: The epitome of formal wear. When to use: Use this for formal events." },
+      { id: 382, phrase: "RED FLAG", meaning: "A warning sign; an indicator of danger or a problem.", filename: "382. RED FLAG.png", context: "His sudden change in behavior was a red flag. The context shows a warning sign.", fullText: "Red flag. Meaning: A warning sign; an indicator of danger or a problem. Example: His sudden change in behavior was a red flag. Think of it like this: Red signals danger. When to use: Use this when something is suspicious." },
+      { id: 383, phrase: "GREEN WITH ENVY", meaning: "Very jealous or envious.", filename: "383. GREEN WITH ENVY.png", context: "She was green with envy when she saw her friend's new car. The context shows intense jealousy.", fullText: "Green with envy. Meaning: Very jealous or envious. Example: She was green with envy when she saw her friend's new car. Think of it like this: Green is the color of sickness from jealousy. When to use: Use this for extreme envy." },
+      { id: 384, phrase: "GREEN AROUND THE GILLS", meaning: "Looking sick or nauseous; pale.", filename: "384. GREEN AROUND THE GILLS.png", context: "After the boat ride, he was green around the gills. The context shows someone looking seasick.", fullText: "Green around the gills. Meaning: Looking sick or nauseous; pale. Example: After the boat ride, he was green around the gills. Think of it like this: A fish's gills turn pale when sick. When to use: Use this when someone looks ill." },
+      { id: 385, phrase: "GREEN-EYED MONSTER", meaning: "Jealousy or envy personified.", filename: "385. GREEN-EYED MONSTER.png", context: "The green-eyed monster consumed him when he saw his success. The context shows jealousy as a monster.", fullText: "Green-eyed monster. Meaning: Jealousy or envy personified. Example: The green-eyed monster consumed him when he saw his success. Think of it like this: Jealousy is like a monster that eats you up. When to use: Use this when jealousy takes over." },
+      { id: 386, phrase: "GREEN THUMB", meaning: "A natural talent for gardening and growing plants.", filename: "386. GREEN THUMB.png", context: "She has a green thumb—her garden is always beautiful. The context shows gardening skill.", fullText: "Green thumb. Meaning: A natural talent for gardening and growing plants. Example: She has a green thumb—her garden is always beautiful. Think of it like this: Your thumb turns green from working with plants. When to use: Use this for skilled gardeners." },
+      { id: 387, phrase: "GREEN FINGERS", meaning: "The same as green thumb; skill in gardening.", filename: "387. GREEN FINGERS.png", context: "He has green fingers; everything he plants grows. The context shows gardening ability.", fullText: "Green fingers. Meaning: Skill in gardening and growing plants. Example: He has green fingers; everything he plants grows. Think of it like this: Your fingers are green from gardening. When to use: Use this for gardening skills." },
+      { id: 388, phrase: "GREENER PASTURES", meaning: "A better or more appealing situation; something better.", filename: "388. GREENER PASTURES.png", context: "He left the company for greener pastures. The context shows seeking a better situation.", fullText: "Greener pastures. Meaning: A better or more appealing situation; something better. Example: He left the company for greener pastures. Think of it like this: Grass is greener on the other side. When to use: Use this when seeking something better." },
+      { id: 389, phrase: "GRASS IS GREENER", meaning: "Another situation always seems better than your own.", filename: "389. GRASS IS GREENER.png", context: "He's always looking at other jobs—the grass is always greener. The context shows dissatisfaction with current situation.", fullText: "Grass is greener. Meaning: Another situation always seems better than your own. Example: He's always looking at other jobs—the grass is always greener. Think of it like this: What others have seems better. When to use: Use this when expressing dissatisfaction." },
+      { id: 390, phrase: "GREENHORN", meaning: "A newcomer or beginner; an inexperienced person.", filename: "390. GREENHORN.png", context: "He's a greenhorn, so be patient with him. The context shows someone new and inexperienced.", fullText: "Greenhorn. Meaning: A newcomer or beginner; an inexperienced person. Example: He's a greenhorn, so be patient with him. Think of it like this: Green means immature or unripe. When to use: Use this for beginners." },
+      { id: 391, phrase: "GREEN AS GRASS", meaning: "Very inexperienced or naive.", filename: "391. GREEN AS GRASS.png", context: "He's as green as grass when it comes to business. The context shows complete inexperience.", fullText: "Green as grass. Meaning: Very inexperienced or naive. Example: He's as green as grass when it comes to business. Think of it like this: Grass is young and fresh. When to use: Use this for someone who is new and naive." },
+      { id: 392, phrase: "GREEN SHOOTS", meaning: "Signs of improvement or recovery; positive developments.", filename: "392. GREEN SHOOTS.png", context: "The economy is showing green shoots of recovery. The context shows initial signs of improvement.", fullText: "Green shoots. Meaning: Signs of improvement or recovery; positive developments. Example: The economy is showing green shoots of recovery. Think of it like this: New shoots appear after a hard winter. When to use: Use this for signs of recovery." },
+      { id: 393, phrase: "GO GREEN", meaning: "To adopt environmentally friendly practices.", filename: "393. GO GREEN.png", context: "The company decided to go green and reduce waste. The context shows adopting eco-friendly practices.", fullText: "Go green. Meaning: To adopt environmentally friendly practices. Example: The company decided to go green and reduce waste. Think of it like this: Green is the color of environmentalism. When to use: Use this for eco-friendly actions." },
+      { id: 394, phrase: "ONCE IN A BLUE MOON", meaning: "Very rarely; hardly ever.", filename: "394. ONCE IN A BLUE MOON.png", context: "He goes to the theater once in a blue moon. The context shows something that happens very rarely.", fullText: "Once in a blue moon. Meaning: Very rarely; hardly ever. Example: He goes to the theater once in a blue moon. Think of it like this: A blue moon is a rare event. When to use: Use this for rare occurrences." },
+      { id: 395, phrase: "OUT OF THE BLUE", meaning: "Unexpectedly; without warning.", filename: "395. OUT OF THE BLUE.png", context: "She called me out of the blue after ten years. The context shows a sudden, unexpected contact.", fullText: "Out of the blue. Meaning: Unexpectedly; without warning. Example: She called me out of the blue after ten years. Think of it like this: A bolt from the blue sky. When to use: Use this for unexpected events." },
+      { id: 396, phrase: "FEEL BLUE", meaning: "To feel sad or depressed.", filename: "396. FEEL BLUE.png", context: "I've been feeling blue lately. The context shows sadness or depression.", fullText: "Feel blue. Meaning: To feel sad or depressed. Example: I've been feeling blue lately. Think of it like this: Blue is the color of sadness. When to use: Use this when expressing sadness." },
+      { id: 397, phrase: "THE BLUES", meaning: "A state of sadness or depression.", filename: "397. THE BLUES.png", context: "He's got the blues after losing his job. The context shows deep sadness.", fullText: "The blues. Meaning: A state of sadness or depression. Example: He's got the blues after losing his job. Think of it like this: A heavy feeling of sadness. When to use: Use this for depression or deep sadness." },
+      { id: 398, phrase: "BLUE IN THE FACE", meaning: "To be extremely frustrated or angry to the point of exhaustion.", filename: "398. BLUE IN THE FACE.png", context: "You can argue until you're blue in the face. The context shows extreme frustration.", fullText: "Blue in the face. Meaning: To be extremely frustrated or angry to the point of exhaustion. Example: You can argue until you're blue in the face. Think of it like this: Your face turns blue from lack of breath. When to use: Use this when someone is extremely frustrated." },
+      { id: 399, phrase: "BLUE-EYED BOY", meaning: "A person who is a favorite; someone who is well-liked.", filename: "399. BLUE-EYED BOY.png", context: "He's the boss's blue-eyed boy. The context shows someone who is favored.", fullText: "Blue-eyed boy. Meaning: A person who is a favorite; someone who is well-liked. Example: He's the boss's blue-eyed boy. Think of it like this: Someone who can do no wrong. When to use: Use this for someone who is favored." },
+      { id: 400, phrase: "CRY THE BLUES", meaning: "To complain or moan about something; to lament.", filename: "400. CRY THE BLUES.png", context: "He's always crying the blues about his life. The context shows constant complaining.", fullText: "Cry the blues. Meaning: To complain or moan about something; to lament. Example: He's always crying the blues about his life. Think of it like this: A song of lament and complaint. When to use: Use this when someone is always complaining." }
+    ];
+
+    // ===== DOM REFS =====
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const reviewContainer = document.getElementById('reviewContainer');
+    const testContainer = document.getElementById('testContainer');
+    const userNameInput = document.getElementById('userNameInput');
+    const startBtn = document.getElementById('startBtn');
+    const modeReview = document.getElementById('modeReview');
+    const modeTest = document.getElementById('modeTest');
+    const modeDescription = document.getElementById('modeDescription');
+    const progressBadge = document.getElementById('progressBadge');
+    const examResultArea = document.getElementById('examResultArea');
+    const popupOverlay = document.getElementById('popupOverlay');
+    const popupName = document.getElementById('popupName');
+    const popupScore = document.getElementById('popupScore');
+    const popupRating = document.getElementById('popupRating');
+    const finishBtn = document.getElementById('finishBtn');
+    const audioOverlay = document.getElementById('audioOverlay');
+
+    // Test mode refs
+    const questionNumber = document.getElementById('questionNumber');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const submitAnswerBtn = document.getElementById('submitAnswerBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const analysisPanel = document.getElementById('analysisPanel');
+    const analysisContent = document.getElementById('analysisContent');
+    const btnRow = document.getElementById('btnRow');
+
+    // ===== STATE =====
+    let selectedMode = 'review';
+    let userName = '';
+    let currentPage = 0;
+    let zoomLevel = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let startX = 0, startY = 0, startPanX = 0, startPanY = 0;
+    let currentImg = null;
+    let currentWrapper = null;
+    let speechSynth = window.speechSynthesis;
+    let currentUtterance = null;
+    let isPlaying = false;
+    let availableVoices = [];
+    let selectedVoiceName = 'Callum';
+    let isTouching = false;
+    let touchStartX = 0, touchStartY = 0, touchStartPanX = 0, touchStartPanY = 0;
+    let touchZoomStart = 0;
+    let audioEnabled = false;
+    let isMobile = /Android|iPhone|iPad|iPod|BlackBerry|Opera Mini|IEMobile/i.test(navigator.userAgent);
+    let currentText = '';
+
+    // Test state
+    let currentIndex = 0;
+    let selectedOptionIndex = -1;
+    let userAnswers = new Array(idioms.length).fill(null);
+    let examSubmitted = false;
+    let examCompleted = false;
+
+    // ===== MOBILE AUDIO FUNCTIONS =====
+    function enableMobileAudio() {
+      try {
+        if (window.AudioContext || window.webkitAudioContext) {
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        }
+        
+        if (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream) {
+          const dummy = new SpeechSynthesisUtterance(' ');
+          dummy.volume = 0;
+          speechSynth.speak(dummy);
+          setTimeout(() => speechSynth.cancel(), 200);
+        }
+        
+        audioEnabled = true;
+      } catch(e) {
+        console.log('Audio activation error:', e);
+      }
+    }
+
+    window.enableAudioAndClose = function() {
+      enableMobileAudio();
+      if (audioOverlay) {
+        audioOverlay.classList.remove('show');
+        audioOverlay.style.display = 'none';
+      }
+      audioEnabled = true;
+    };
+
+    function checkMobileAudio() {
+      if (isMobile && audioOverlay) {
+        audioOverlay.classList.add('show');
+        audioOverlay.style.display = 'flex';
+        setTimeout(() => {
+          enableMobileAudio();
+        }, 300);
+      }
+    }
+
+    document.addEventListener('touchstart', function() {
+      if (!audioEnabled) {
+        enableMobileAudio();
+      }
+    }, { passive: true });
+
+    document.addEventListener('click', function() {
+      if (!audioEnabled) {
+        enableMobileAudio();
+      }
+    }, { passive: true });
+
+    // ===== PERFORMANCE RATING FUNCTION =====
+    function getPerformanceRating(score, total) {
+      const percentage = (score / total) * 100;
+      const passed = percentage >= 80;
+      
+      let rating = {};
+      
+      if (score === total) {
+        rating = {
+          label: '🌟 PERFECT!',
+          sub: 'Absolutely flawless! You are a true idiom master!',
+          cssClass: 'rating-perfect',
+          passed: true,
+          icon: '🏆'
+        };
+      } else if (percentage >= 90) {
+        rating = {
+          label: '⭐ EXCELLENT!',
+          sub: 'Outstanding performance! You really know your idioms well!',
+          cssClass: 'rating-excellent',
+          passed: true,
+          icon: '🌟'
+        };
+      } else if (percentage >= 80) {
+        rating = {
+          label: '👏 GOOD JOB!',
+          sub: 'You passed! Keep reviewing to achieve an even higher score!',
+          cssClass: 'rating-good',
+          passed: true,
+          icon: '💪'
+        };
+      } else if (percentage >= 60) {
+        rating = {
+          label: '📖 MORE PRACTICE NEEDED',
+          sub: 'You\'re getting there! Review the idioms and try again.',
+          cssClass: 'rating-passed',
+          passed: false,
+          icon: '📚'
+        };
+      } else {
+        rating = {
+          label: '📚 NEEDS IMPROVEMENT',
+          sub: 'Review the idioms carefully and take the test again.',
+          cssClass: 'rating-failed',
+          passed: false,
+          icon: '🔄'
+        };
+      }
+      
+      return rating;
+    }
+
+    // ===== MODE SELECTION =====
+    modeReview.addEventListener('click', function() {
+      modeReview.classList.add('active');
+      modeTest.classList.remove('active');
+      selectedMode = 'review';
+      modeDescription.textContent = '📖 Browse all 50 idioms with images, audio, and context.';
+    });
+
+    modeTest.addEventListener('click', function() {
+      modeTest.classList.add('active');
+      modeReview.classList.remove('active');
+      selectedMode = 'test';
+      modeDescription.textContent = '📝 Test your knowledge with 50 multiple-choice questions.';
+    });
+
+    // ===== START FUNCTION =====
+    function startApp() {
+      const name = userNameInput.value.trim();
+      if (!name) {
+        alert('Please enter your name to continue.');
+        userNameInput.focus();
+        return;
+      }
+      userName = name;
+      welcomeScreen.style.display = 'none';
+
+      enableMobileAudio();
+
+      if (selectedMode === 'review') {
+        reviewContainer.classList.remove('hidden-content');
+        reviewContainer.classList.add('active-content');
+        testContainer.classList.add('hidden-content');
+        testContainer.classList.remove('active-content');
+        initReviewMode();
+      } else {
+        testContainer.classList.remove('hidden-content');
+        testContainer.classList.add('active-content');
+        reviewContainer.classList.add('hidden-content');
+        reviewContainer.classList.remove('active-content');
+        initTestMode();
+      }
+    }
+
+    // ===== EVENT LISTENERS =====
+    startBtn.addEventListener('click', startApp);
+    userNameInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        startApp();
+      }
+    });
+
+    // ===== REVIEW MODE (FLIPBOOK) - ALWAYS IN ORDER =====
+    function initReviewMode() {
+      currentPage = 0;
+      
+      const reviewBookContent = document.getElementById('reviewBookContent');
+      reviewBookContent.innerHTML = `
+        <style>
+          .book-inner {
+            background: #f5ede4;
+            border-radius: 12px 4px 4px 12px;
+            padding: 12px 12px 10px 12px;
+            box-shadow: inset 0 0 0 1px #e2d0bf, 0 8px 18px rgba(40, 30, 20, 0.15);
+            min-height: 320px;
+            max-height: 520px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            touch-action: none;
+          }
+          .book-inner .image-page {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+          }
+          .book-inner .image-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            touch-action: none;
+            min-height: 200px;
+          }
+          .book-inner .image-wrapper img {
+            max-width: 100%;
+            max-height: 380px;
+            height: auto;
+            width: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+            border: 1px solid #dac8b8;
+            object-fit: contain;
+            background: #f5ede4;
+            transition: transform 0.1s ease;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            transform-origin: center center;
+            -webkit-tap-highlight-color: transparent;
+            cursor: grab;
+            touch-action: none;
+          }
+          .book-inner .image-wrapper img:active {
+            cursor: grabbing;
+          }
+          .book-inner .image-wrapper img.zoomed {
+            cursor: grab;
+          }
+          .book-inner .image-wrapper img.zoomed:active {
+            cursor: grabbing;
+          }
+          .book-inner .placeholder {
+            background: #e8ddd0;
+            border-radius: 16px;
+            padding: 30px 16px;
+            text-align: center;
+            color: #5f4a38;
+            font-style: italic;
+            border: 2px dashed #b8a18c;
+            width: 100%;
+            font-size: 1rem;
+          }
+          .book-inner .reviewer-footer {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px solid #dac8b8;
+            font-family: 'Segoe UI', 'Roboto', sans-serif;
+            font-size: 0.75rem;
+            color: #3d2d1e;
+            text-align: center;
+            width: 100%;
+            border-radius: 0 0 8px 8px;
+            flex-shrink: 0;
+          }
+          .book-inner .reviewer-footer span {
+            background: #dccbbc;
+            padding: 2px 14px;
+            border-radius: 30px;
+            display: inline-block;
+            box-shadow: inset 0 1px 3px rgba(255,255,255,0.3);
+          }
+          .book-inner .review-idiom-number {
+            color: #b6d0e8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 6px;
+            background: #0d233d;
+            padding: 4px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            border: 1px solid #7b2fbe44;
+          }
+          .book-inner .audio-playing-indicator {
+            display: none;
+            color: #f5d742;
+            font-size: 0.75rem;
+            background: #0d233d;
+            padding: 2px 14px;
+            border-radius: 30px;
+            border: 1px solid #f5d742;
+            animation: pulse-glow 1s ease-in-out infinite;
+            margin-left: 8px;
+          }
+          .book-inner .audio-playing-indicator.active {
+            display: inline-block;
+          }
+          @keyframes pulse-glow {
+            0%, 100% { opacity: 1; box-shadow: 0 0 5px #f5d742; }
+            50% { opacity: 0.6; box-shadow: 0 0 15px #f5d742; }
+          }
+          .book-inner .controls-row {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+          }
+          .book-inner .controls-row button {
+            background: #dccbbc;
+            border: none;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #2c1f16;
+            cursor: pointer;
+            box-shadow: 0 2px 0 #b8a18c;
+            transition: 0.05s linear;
+            border: 1px solid #cbb59e;
+            min-height: 34px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+          }
+          .book-inner .controls-row button:active {
+            transform: translateY(2px);
+            box-shadow: none;
+          }
+          .book-inner .audio-btn {
+            background: #4a8c6f;
+            border: none;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 2px 0 #2d5a46;
+            transition: 0.05s linear;
+            border: 1px solid #3a7058;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            min-height: 34px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+          }
+          .book-inner .audio-btn:active {
+            transform: translateY(2px);
+            box-shadow: none;
+          }
+          .book-inner .audio-btn.playing {
+            background: #c0392b;
+            box-shadow: 0 2px 0 #922b21;
+            border-color: #a93226;
+          }
+          .book-inner .voice-selector {
+            background: #dccbbc;
+            border: 1px solid #b8a18c;
+            border-radius: 30px;
+            padding: 3px 10px;
+            font-size: 0.7rem;
+            color: #2c1f16;
+            outline: none;
+            cursor: pointer;
+            max-width: 140px;
+            min-height: 34px;
+            touch-action: manipulation;
+          }
+          .book-inner .voice-selector:focus {
+            border-color: #8b6f58;
+            box-shadow: 0 0 0 2px #dac2ae;
+          }
+          .book-inner .zoom-hint {
+            font-size: 0.6rem;
+            color: #5f4a38;
+            margin-top: 3px;
+            opacity: 0.7;
+            background: #e8ddd0;
+            padding: 2px 12px;
+            border-radius: 30px;
+            display: inline-block;
+            flex-shrink: 0;
+          }
+          .book-inner .enter-hint {
+            font-size: 0.55rem;
+            background: rgba(74, 140, 111, 0.25);
+            padding: 1px 8px;
+            border-radius: 30px;
+            color: #2d5a46;
+            margin-left: 4px;
+            white-space: nowrap;
+            border: 1px solid rgba(74, 140, 111, 0.3);
+          }
+          .book-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            gap: 10px;
+            flex-wrap: wrap;
+          }
+          .book-nav .nav-btn {
+            background: #f7d44a;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a2a4a;
+            box-shadow: 0 4px 0 #c9a820, 0 6px 12px rgba(0,0,0,0.15);
+            cursor: pointer;
+            transition: 0.08s linear;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 0.5px;
+            border: 1px solid #e8c83a;
+            flex: 1 1 auto;
+            justify-content: center;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 44px;
+          }
+          .book-nav .nav-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #c9a820;
+          }
+          .book-nav .nav-btn:disabled {
+            opacity: 0.4;
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #c9a820;
+            pointer-events: none;
+          }
+          .book-nav .nav-btn .key-hint {
+            font-size: 0.65rem;
+            background: rgba(26, 42, 74, 0.15);
+            padding: 2px 10px;
+            border-radius: 30px;
+            color: #1a2a4a;
+            margin-left: 4px;
+            white-space: nowrap;
+          }
+          .book-nav .goto-input {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: #dccbbc;
+            padding: 3px 10px 3px 14px;
+            border-radius: 60px;
+          }
+          .book-nav .goto-input label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #3d2d1e;
+          }
+          .book-nav .goto-input input {
+            width: 48px;
+            padding: 5px 4px 5px 10px;
+            border: 1px solid #b8a18c;
+            border-radius: 40px;
+            background: #f5ede4;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-align: center;
+            outline: none;
+            min-height: 34px;
+          }
+          .book-nav .goto-input input:focus {
+            border-color: #8b6f58;
+            box-shadow: 0 0 0 2px #dac2ae;
+          }
+          .book-nav .goto-input button {
+            background: #b3927a;
+            border: none;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 2px 0 #6f5845;
+            border: 1px solid #a5856e;
+            min-height: 34px;
+            touch-action: manipulation;
+          }
+          .book-nav .goto-input button:active {
+            transform: translateY(2px);
+            box-shadow: none;
+          }
+          .book-footer-note {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #5f4a38;
+            margin-top: 10px;
+            padding: 8px 6px 0 6px;
+            letter-spacing: 0.5px;
+            border-top: 1px dashed #cbb59e;
+          }
+          .book-footer-note span {
+            background: #dccbbc;
+            padding: 3px 14px;
+            border-radius: 30px;
+            display: inline-block;
+          }
+          .back-to-welcome {
+            margin-top: 12px;
+            text-align: center;
+          }
+          .back-to-welcome .btn {
+            background: linear-gradient(145deg, #d4961a, #b8860b);
+            color: #ffffff;
+            box-shadow: 0 6px 0 #6b4f0a, 0 8px 16px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.2), inset 0 -3px 0 #4a3506;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            border: none;
+            border-radius: 16px;
+            padding: 12px 28px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 44px;
+            justify-content: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            transform: translateY(-3px);
+            border: 1px solid rgba(255,255,255,0.15);
+          }
+          .back-to-welcome .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #6b4f0a, 0 4px 8px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.15), inset 0 -1px 0 #4a3506;
+          }
+          @media (max-width: 600px) {
+            .book-inner {
+              max-height: 400px;
+              min-height: 240px;
+            }
+            .book-inner .image-wrapper img {
+              max-height: 280px;
+            }
+            .book-nav .nav-btn {
+              padding: 6px 14px;
+              font-size: 0.8rem;
+              min-height: 38px;
+            }
+            .book-nav .goto-input input {
+              width: 40px;
+              font-size: 0.8rem;
+              min-height: 30px;
+            }
+            .book-nav .goto-input button {
+              font-size: 0.7rem;
+              padding: 4px 10px;
+              min-height: 30px;
+            }
+            .book-inner .controls-row button {
+              font-size: 0.65rem;
+              min-height: 30px;
+            }
+            .book-inner .audio-btn {
+              font-size: 0.7rem;
+              min-height: 30px;
+            }
+            .book-inner .voice-selector {
+              font-size: 0.6rem;
+              max-width: 100px;
+              min-height: 30px;
+            }
+          }
+          @media (max-width: 400px) {
+            .book-inner {
+              max-height: 340px;
+              min-height: 200px;
+            }
+            .book-inner .image-wrapper img {
+              max-height: 220px;
+            }
+            .book-nav .nav-btn {
+              font-size: 0.7rem;
+              padding: 5px 10px;
+              min-height: 32px;
+            }
+            .book-nav .nav-btn .key-hint {
+              display: none;
+            }
+          }
+        </style>
+        <div class="book-inner" id="bookInner">
+          <div class="image-page" id="imagePage">
+            <div class="image-wrapper" id="imageWrapper">
+              <img id="reviewImage" src="" alt="Idiom image" style="max-width:100%; max-height:380px; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,0.15); border:1px solid #dac8b8; object-fit:contain; background:#f5ede4; cursor:grab; touch-action:none;">
+              <div class="placeholder" style="display:none;">⚠️ image not found</div>
+            </div>
+            <div class="review-idiom-number" id="reviewIdiomNumber">📌 Idiom #351: BLACK AND BLUE</div>
+            <div class="controls-row">
+              <button onclick="reviewZoomImage(-0.2)" aria-label="zoom out">➖</button>
+              <button onclick="reviewResetZoom()" aria-label="reset zoom">⟲</button>
+              <button onclick="reviewZoomImage(0.2)" aria-label="zoom in">➕</button>
+              <button class="audio-btn" id="reviewAudioBtn" onclick="reviewToggleAudio()">🔊 Read <span class="enter-hint">↵</span></button>
+              <select class="voice-selector" id="reviewVoiceSelector" onchange="reviewChangeVoice(this.value)" aria-label="select voice"></select>
+              <span class="audio-playing-indicator" id="audioPlayingIndicator">🔊 Playing...</span>
+            </div>
+            <div class="zoom-hint">🖱️ scroll to zoom · +/- keys · pinch to zoom · drag to pan · Space/Enter for audio</div>
+            <div class="reviewer-footer"><span>Reviewer: CSN - Christopher S. Naputo</span></div>
+          </div>
+        </div>
+        <div class="book-nav">
+          <button class="nav-btn" id="reviewPrevBtn">◀ PREV <span class="key-hint">←</span></button>
+          <div class="goto-input">
+            <label for="reviewPageJump">Go</label>
+            <input type="number" id="reviewPageJump" min="1" max="50" value="1" />
+            <button id="reviewJumpBtn">GO</button>
+          </div>
+          <button class="nav-btn" id="reviewNextBtn">NEXT ▶ <span class="key-hint">→</span></button>
+        </div>
+        <div class="book-footer-note">
+          <span>✦ 🖱️ scroll to zoom · +/- keys · pinch to zoom · drag to pan · Space/Enter for audio · ← → navigate ✦</span>
+        </div>
+        <div class="back-to-welcome">
+          <button class="btn" id="reviewBackBtn">🔙 Back to Welcome</button>
+        </div>
+      `;
+
+      // Set up review mode event listeners
+      const reviewPrevBtn = document.getElementById('reviewPrevBtn');
+      const reviewNextBtn = document.getElementById('reviewNextBtn');
+      const reviewJumpBtn = document.getElementById('reviewJumpBtn');
+      const reviewPageJump = document.getElementById('reviewPageJump');
+      const reviewBackBtn = document.getElementById('reviewBackBtn');
+      const reviewImage = document.getElementById('reviewImage');
+      const reviewWrapper = document.getElementById('imageWrapper');
+      const reviewIdiomNumber = document.getElementById('reviewIdiomNumber');
+      const audioPlayingIndicator = document.getElementById('audioPlayingIndicator');
+
+      zoomLevel = 1;
+      panX = 0;
+      panY = 0;
+      currentImg = reviewImage;
+      currentWrapper = reviewWrapper;
+
+      function updateAudioLockState(playing) {
+        if (reviewPrevBtn) {
+          if (playing) {
+            reviewPrevBtn.classList.add('audio-locked');
+          } else {
+            reviewPrevBtn.classList.remove('audio-locked');
+          }
+        }
+        if (reviewNextBtn) {
+          if (playing) {
+            reviewNextBtn.classList.add('audio-locked');
+          } else {
+            reviewNextBtn.classList.remove('audio-locked');
+          }
+        }
+        if (audioPlayingIndicator) {
+          if (playing) {
+            audioPlayingIndicator.classList.add('active');
+          } else {
+            audioPlayingIndicator.classList.remove('active');
+          }
+        }
+      }
+
+      // ===== MOUSE WHEEL ZOOM =====
+      function handleWheelZoom(e) {
+        if (!currentImg) return;
+        e.preventDefault();
+        const delta = e.deltaY > 0 ? -0.1 : 0.1;
+        zoomLevel = Math.min(Math.max(zoomLevel + delta, 0.3), 4);
+        currentImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+        currentImg.style.transformOrigin = 'center center';
+        if (zoomLevel > 1) {
+          currentImg.classList.add('zoomed');
+        } else {
+          currentImg.classList.remove('zoomed');
+        }
+      }
+
+      // ===== MOUSE DRAG FOR PAN =====
+      function startDrag(e) {
+        if (!currentImg || zoomLevel <= 1) return;
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        startPanX = panX;
+        startPanY = panY;
+        currentImg.style.cursor = 'grabbing';
+        document.addEventListener('mousemove', onDrag);
+        document.addEventListener('mouseup', endDrag);
+        e.preventDefault();
+      }
+
+      function onDrag(e) {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        panX = startPanX + dx;
+        panY = startPanY + dy;
+        currentImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+      }
+
+      function endDrag() {
+        isDragging = false;
+        if (currentImg) {
+          currentImg.style.cursor = zoomLevel > 1 ? 'grab' : 'grab';
+        }
+        document.removeEventListener('mousemove', onDrag);
+        document.removeEventListener('mouseup', endDrag);
+      }
+
+      // ===== TOUCH EVENTS FOR PINCH ZOOM & DRAG =====
+      function handleTouchStart(e) {
+        if (!currentImg) return;
+        const touches = e.touches;
+        
+        if (touches.length === 1) {
+          if (zoomLevel > 1) {
+            isTouching = true;
+            touchStartX = touches[0].clientX;
+            touchStartY = touches[0].clientY;
+            touchStartPanX = panX;
+            touchStartPanY = panY;
+            currentWrapper.classList.add('touch-dragging');
+          }
+        } else if (touches.length === 2) {
+          const dx = touches[0].clientX - touches[1].clientX;
+          const dy = touches[0].clientY - touches[1].clientY;
+          touchZoomStart = Math.sqrt(dx*dx + dy*dy);
+          isTouching = true;
+          currentWrapper.classList.remove('touch-dragging');
+        }
+        e.preventDefault();
+      }
+
+      function handleTouchMove(e) {
+        if (!currentImg || !isTouching) return;
+        const touches = e.touches;
+        
+        if (touches.length === 1 && zoomLevel > 1) {
+          const dx = touches[0].clientX - touchStartX;
+          const dy = touches[0].clientY - touchStartY;
+          panX = touchStartPanX + dx;
+          panY = touchStartPanY + dy;
+          currentImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+        } else if (touches.length === 2) {
+          const dx = touches[0].clientX - touches[1].clientX;
+          const dy = touches[0].clientY - touches[1].clientY;
+          const distance = Math.sqrt(dx*dx + dy*dy);
+          const delta = (distance - touchZoomStart) / 200;
+          zoomLevel = Math.min(Math.max(zoomLevel + delta, 0.3), 4);
+          touchZoomStart = distance;
+          currentImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+          if (zoomLevel > 1) {
+            currentImg.classList.add('zoomed');
+          } else {
+            currentImg.classList.remove('zoomed');
+          }
+        }
+        e.preventDefault();
+      }
+
+      function handleTouchEnd(e) {
+        isTouching = false;
+        currentWrapper.classList.remove('touch-dragging');
+        if (e.changedTouches.length === 1 && zoomLevel === 1) {
+          zoomLevel = 1.5;
+          if (currentImg) {
+            currentImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+            currentImg.classList.add('zoomed');
+          }
+        }
+      }
+
+      function renderReviewPage(index) {
+        if (index < 0) index = 0;
+        if (index >= idioms.length) index = idioms.length - 1;
+        currentPage = index;
+        
+        zoomLevel = 1;
+        panX = 0;
+        panY = 0;
+        isDragging = false;
+        isTouching = false;
+
+        const idiom = idioms[currentPage];
+        const imgName = idiom.filename;
+        currentText = idiom.fullText;
+        
+        if (reviewIdiomNumber) {
+          reviewIdiomNumber.textContent = `📌 Idiom #${idiom.id}: ${idiom.phrase}`;
+        }
+
+        const img = document.getElementById('reviewImage');
+        if (img) {
+          img.src = imgName;
+          img.alt = imgName;
+          img.style.transform = 'translate(0px, 0px) scale(1)';
+          img.style.transformOrigin = 'center center';
+          img.classList.remove('zoomed');
+          img.style.cursor = 'grab';
+          img.style.touchAction = 'none';
+          
+          img.removeEventListener('wheel', handleWheelZoom);
+          img.removeEventListener('mousedown', startDrag);
+          img.removeEventListener('touchstart', handleTouchStart);
+          img.removeEventListener('touchmove', handleTouchMove);
+          img.removeEventListener('touchend', handleTouchEnd);
+          
+          img.addEventListener('wheel', handleWheelZoom, { passive: false });
+          img.addEventListener('mousedown', startDrag);
+          img.addEventListener('touchstart', handleTouchStart, { passive: false });
+          img.addEventListener('touchmove', handleTouchMove, { passive: false });
+          img.addEventListener('touchend', handleTouchEnd, { passive: false });
+          
+          img.onerror = function() {
+            this.style.display = 'none';
+            const placeholder = this.nextElementSibling;
+            if (placeholder) placeholder.style.display = 'block';
+          };
+          img.onload = function() {
+            const placeholder = this.nextElementSibling;
+            if (placeholder) placeholder.style.display = 'none';
+            this.style.display = 'block';
+          };
+        }
+
+        document.getElementById('reviewPageJump').value = currentPage + 1;
+        progressBadge.textContent = `${currentPage+1} / ${idioms.length}`;
+
+        reviewPrevBtn.disabled = (currentPage === 0);
+        reviewNextBtn.disabled = (currentPage === idioms.length - 1);
+        
+        if (isPlaying) {
+          updateAudioLockState(true);
+        }
+
+        setTimeout(populateReviewVoices, 50);
+      }
+
+      function populateReviewVoices() {
+        const selector = document.getElementById('reviewVoiceSelector');
+        if (!selector) return;
+        selector.innerHTML = '';
+        availableVoices.forEach(voice => {
+          const option = document.createElement('option');
+          option.value = voice.name;
+          option.textContent = `${voice.name} (${voice.lang})`;
+          if (voice.name.toLowerCase().includes('callum')) {
+            option.selected = true;
+            selectedVoiceName = voice.name;
+          }
+          selector.appendChild(option);
+        });
+        if (!selector.querySelector('option[selected]') && availableVoices.length > 0) {
+          selector.selectedIndex = 0;
+          selectedVoiceName = availableVoices[0].name;
+        }
+      }
+
+      reviewPrevBtn.addEventListener('click', () => { 
+        if (isPlaying) return;
+        if (currentPage > 0) renderReviewPage(currentPage - 1); 
+      });
+      reviewNextBtn.addEventListener('click', () => { 
+        if (isPlaying) return;
+        if (currentPage < idioms.length - 1) renderReviewPage(currentPage + 1); 
+      });
+      reviewJumpBtn.addEventListener('click', () => {
+        if (isPlaying) return;
+        let p = parseInt(reviewPageJump.value, 10);
+        if (isNaN(p)) p = 1;
+        p = Math.min(Math.max(p, 1), idioms.length);
+        renderReviewPage(p - 1);
+      });
+      reviewPageJump.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          reviewJumpBtn.click();
+        }
+      });
+
+      reviewBackBtn.addEventListener('click', goToWelcome);
+
+      renderReviewPage(0);
+
+      if (availableVoices.length > 0) {
+        populateReviewVoices();
+      } else {
+        speechSynth.onvoiceschanged = function() {
+          availableVoices = speechSynth.getVoices();
+          populateReviewVoices();
+        };
+      }
+    }
+
+    // ===== REVIEW AUDIO FUNCTIONS (GLOBAL) =====
+    window.reviewZoomImage = function(delta) {
+      if (!currentImg) return;
+      zoomLevel = Math.min(Math.max(zoomLevel + delta, 0.3), 4);
+      currentImg.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomLevel})`;
+      currentImg.style.transformOrigin = 'center center';
+      if (zoomLevel > 1) {
+        currentImg.classList.add('zoomed');
+      } else {
+        currentImg.classList.remove('zoomed');
+      }
+    };
+
+    window.reviewResetZoom = function() {
+      zoomLevel = 1;
+      panX = 0;
+      panY = 0;
+      if (currentImg) {
+        currentImg.style.transform = `translate(0px, 0px) scale(1)`;
+        currentImg.style.transformOrigin = 'center center';
+        currentImg.classList.remove('zoomed');
+      }
+    };
+
+    window.reviewToggleAudio = function() {
+      const btn = document.getElementById('reviewAudioBtn');
+      if (!btn) return;
+      
+      if (isMobile && !audioEnabled) {
+        enableMobileAudio();
+        if (audioOverlay) {
+          audioOverlay.classList.add('show');
+          audioOverlay.style.display = 'flex';
+          return;
+        }
+      }
+      
+      if (isPlaying) {
+        reviewStopSpeech();
+        btn.textContent = '🔊 Read ↵';
+        btn.classList.remove('playing');
+      } else {
+        reviewStartSpeech();
+        btn.textContent = '⏹ Stop ↵';
+        btn.classList.add('playing');
+      }
+    };
+
+    window.reviewChangeVoice = function(voiceName) {
+      selectedVoiceName = voiceName;
+      if (isPlaying) {
+        reviewStopSpeech();
+        setTimeout(reviewStartSpeech, 100);
+      }
+    };
+
+    function updateAudioLock(playing) {
+      const reviewPrevBtn = document.getElementById('reviewPrevBtn');
+      const reviewNextBtn = document.getElementById('reviewNextBtn');
+      const audioIndicator = document.getElementById('audioPlayingIndicator');
+      
+      if (reviewPrevBtn) {
+        if (playing) {
+          reviewPrevBtn.classList.add('audio-locked');
+        } else {
+          reviewPrevBtn.classList.remove('audio-locked');
+        }
+      }
+      if (reviewNextBtn) {
+        if (playing) {
+          reviewNextBtn.classList.add('audio-locked');
+        } else {
+          reviewNextBtn.classList.remove('audio-locked');
+        }
+      }
+      if (audioIndicator) {
+        if (playing) {
+          audioIndicator.classList.add('active');
+        } else {
+          audioIndicator.classList.remove('active');
+        }
+      }
+    }
+
+    function reviewStartSpeech() {
+      if (!window.speechSynthesis) {
+        alert('Text-to-speech is not supported in this browser.');
+        return;
+      }
+      
+      if (isMobile) {
+        enableMobileAudio();
+      }
+      
+      reviewStopSpeech();
+      
+      const text = currentText || 'No text available.';
+      currentUtterance = new SpeechSynthesisUtterance(text);
+      currentUtterance.lang = 'en-US';
+      currentUtterance.rate = 0.85;
+      currentUtterance.pitch = 1;
+      currentUtterance.volume = 1;
+      
+      const voice = availableVoices.find(v => v.name === selectedVoiceName) || availableVoices[0];
+      if (voice) currentUtterance.voice = voice;
+      
+      currentUtterance.onend = function() {
+        isPlaying = false;
+        updateAudioLock(false);
+        const btn = document.getElementById('reviewAudioBtn');
+        if (btn) { btn.textContent = '🔊 Read ↵'; btn.classList.remove('playing'); }
+      };
+      currentUtterance.onerror = function(event) {
+        console.log('Speech error:', event);
+        isPlaying = false;
+        updateAudioLock(false);
+        const btn = document.getElementById('reviewAudioBtn');
+        if (btn) { btn.textContent = '🔊 Read ↵'; btn.classList.remove('playing'); }
+        
+        if (isMobile && (event.error === 'not-allowed' || event.error === 'synthesis-unavailable')) {
+          setTimeout(() => {
+            if (!isPlaying && audioOverlay) {
+              audioOverlay.classList.add('show');
+              audioOverlay.style.display = 'flex';
+            }
+          }, 500);
+        }
+      };
+      
+      isPlaying = true;
+      updateAudioLock(true);
+      speechSynth.speak(currentUtterance);
+    }
+
+    function reviewStopSpeech() {
+      if (speechSynth) speechSynth.cancel();
+      isPlaying = false;
+      currentUtterance = null;
+      updateAudioLock(false);
+      const btn = document.getElementById('reviewAudioBtn');
+      if (btn) { btn.textContent = '🔊 Read ↵'; btn.classList.remove('playing'); }
+    }
+
+    // ===== TEST MODE =====
+    function initTestMode() {
+      renderTestQuestion(0);
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildOptions(currentId) {
+      const current = idioms[currentId];
+      const otherMeanings = idioms.filter((_, i) => i !== currentId).map(item => item.meaning);
+      const shuffled = shuffleArray([...otherMeanings]);
+      let wrongs = shuffled.slice(0, 3);
+      while (wrongs.length < 3) wrongs.push('Not applicable');
+      const options = [current.meaning, ...wrongs];
+      return shuffleArray(options);
+    }
+
+    function renderTestQuestion(index) {
+      const idiom = idioms[index];
+      progressBadge.textContent = `${index+1} / ${idioms.length}`;
+      questionNumber.textContent = `Question #${index+1}`;
+      questionText.textContent = `What does the idiom "${idiom.phrase}" mean?`;
+
+      const optArray = buildOptions(index);
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+      
+      selectedOptionIndex = -1;
+      
+      optArray.forEach((text, idx) => {
+        const div = document.createElement('div');
+        div.className = 'option-item';
+        div.setAttribute('data-opt-index', idx);
+        div.setAttribute('data-opt-text', text);
+        div.innerHTML = `<span class="letter">${letters[idx]}</span> ${text}`;
+        div.addEventListener('click', function(e) {
+          e.preventDefault();
+          handleTestOptionClick(index, idx, text, this);
+        });
+        div.addEventListener('touchstart', function(e) {
+          e.preventDefault();
+          handleTestOptionClick(index, idx, text, this);
+        }, { passive: false });
+        optionsContainer.appendChild(div);
+      });
+
+      if (userAnswers[index] !== null) {
+        const prevAns = userAnswers[index];
+        const allOpts = document.querySelectorAll('.option-item');
+        allOpts.forEach(el => {
+          if (el.getAttribute('data-opt-text') === prevAns) {
+            el.classList.add('selected');
+            el.classList.add('submitted');
+            selectedOptionIndex = parseInt(el.getAttribute('data-opt-index'));
+          }
+        });
+      }
+
+      analysisPanel.style.display = 'none';
+      
+      prevBtn.disabled = (index === 0);
+      nextBtn.disabled = false;
+      examResultArea.style.display = 'none';
+      examSubmitted = false;
+      
+      submitAnswerBtn.style.display = 'inline-flex';
+      resetBtn.style.display = 'inline-flex';
+      
+      let submitExamBtn = document.getElementById('submitExamBtn');
+      if (index === idioms.length - 1) {
+        if (!submitExamBtn) {
+          submitExamBtn = document.createElement('button');
+          submitExamBtn.id = 'submitExamBtn';
+          submitExamBtn.className = 'btn btn-exam';
+          submitExamBtn.textContent = '📊 Submit Exam';
+          submitExamBtn.addEventListener('click', handleSubmitExam);
+          btnRow.appendChild(submitExamBtn);
+        }
+        submitExamBtn.style.display = 'inline-flex';
+      } else {
+        if (submitExamBtn) {
+          submitExamBtn.style.display = 'none';
+        }
+      }
+    }
+
+    function handleTestOptionClick(index, optIdx, optText, element) {
+      if (examSubmitted) return;
+      if (element.classList.contains('submitted')) return;
+      
+      const allOpts = document.querySelectorAll('.option-item');
+      allOpts.forEach(el => {
+        el.classList.remove('selected');
+      });
+      
+      element.classList.add('selected');
+      selectedOptionIndex = optIdx;
+      userAnswers[index] = optText;
+      
+      analysisPanel.style.display = 'none';
+    }
+
+    function showTestAnalysis(index) {
+      const idiom = idioms[index];
+      const meaning = idiom.meaning;
+      const phrase = idiom.phrase;
+      const userAnswer = userAnswers[index];
+      const isCorrect = (userAnswer === meaning);
+      
+      const allOpts = document.querySelectorAll('.option-item');
+      allOpts.forEach(el => {
+        el.classList.remove('selected-correct', 'selected-wrong', 'selected');
+        el.classList.add('submitted');
+        const text = el.getAttribute('data-opt-text');
+        if (text === userAnswer) {
+          el.classList.add(isCorrect ? 'selected-correct' : 'selected-wrong');
+        }
+        if (text === meaning && !isCorrect) {
+          el.classList.add('selected-correct');
+        }
+      });
+      
+      const steps = [
+        { label: '1. STEP-BY-STEP ANALYSIS', content: `"${phrase}" – in context, the idiom conveys: "${meaning}". The speaker uses figurative language to express a concept beyond literal words.` },
+        { label: '2. WORD DEFINITION', content: `Literal breakdown: ${phrase.split(' ').map(w => `“${w}”`).join(' · ')}. But idiomatically, it means: ${meaning}.` },
+        { label: '3. CONTEXT ANALYSIS', content: idiom.context },
+        { label: '4. CONCLUSION', content: `The correct answer is: “${meaning}”. This matches the figurative intent of the idiom.` },
+        { label: '5. REFERENCES', content: `📖 IDIOM-BOOK-VOL.8 · entry #${idiom.id} · "${phrase}" · CSE style reference.` }
+      ];
+      
+      let html = '';
+      steps.forEach(step => {
+        let bg = step.label.includes('REFERENCES') ? '#1e3a57' : '#132d47';
+        html += `<div class="analysis-step" style="background:${bg};"><strong>${step.label}</strong><br><div class="step-text">${step.content}</div>`;
+        if (step.label.includes('REFERENCES')) {
+          html += `<div class="ref"><strong>📁</strong> ${idiom.filename}</div>`;
+        }
+        html += `</div>`;
+      });
+      
+      const badge = isCorrect ? '✅ Correct' : '❌ Incorrect';
+      html = `<div style="background:${isCorrect ? '#1f5d3b' : '#6a2e3a'}; border-radius:40px; padding:8px 24px; margin-bottom:16px; font-weight:700; font-size:1.6rem; color:white; text-align:center;">${badge}</div>` + html;
+      analysisContent.innerHTML = html;
+      analysisPanel.style.display = 'block';
+    }
+
+    function goToTestQuestion(index) {
+      if (index < 0 || index >= idioms.length) return;
+      currentIndex = index;
+      renderTestQuestion(index);
+    }
+
+    function handleSubmitAnswer() {
+      if (examSubmitted) return;
+      if (selectedOptionIndex === -1 && userAnswers[currentIndex] === null) {
+        alert('Please select an answer first.');
+        return;
+      }
+      showTestAnalysis(currentIndex);
+    }
+
+    function calculateScore() {
+      let correctCount = 0, wrongCount = 0;
+      for (let i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] === null) {
+          wrongCount++;
+          continue;
+        }
+        if (userAnswers[i] === idioms[i].meaning) correctCount++;
+        else wrongCount++;
+      }
+      return { correctCount, wrongCount };
+    }
+
+    function handleSubmitExam() {
+      const { correctCount, wrongCount } = calculateScore();
+      
+      const rating = getPerformanceRating(correctCount, idioms.length);
+      
+      popupName.textContent = `Hey, ${userName}!`;
+      popupScore.textContent = correctCount;
+      
+      popupRating.textContent = `${rating.icon} ${rating.label}`;
+      popupRating.className = `popup-rating ${rating.cssClass}`;
+      
+      popupOverlay.classList.add('active');
+      examCompleted = true;
+      
+      window._examResults = { correctCount, wrongCount, rating };
+    }
+
+    function showExamResults() {
+      const { correctCount, wrongCount, rating } = window._examResults || calculateScore();
+      const finalRating = rating || getPerformanceRating(correctCount, idioms.length);
+      
+      let mistakes = [];
+      for (let i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] === null) {
+          mistakes.push({ index: i, userAns: 'No answer', correct: idioms[i].meaning });
+          continue;
+        }
+        if (userAnswers[i] !== idioms[i].meaning) {
+          mistakes.push({ index: i, userAns: userAnswers[i], correct: idioms[i].meaning });
+        }
+      }
+
+      let html = `<h3 style="color:#f5d742; font-size:1.8rem;">📊 EXAM RESULTS</h3>`;
+      if (userName) {
+        html += `<p style="color:#b6d0e8; font-size:1.1rem; margin-bottom:8px;">👤 Test Taker: <strong style="color:#f5d742;">${userName}</strong></p>`;
+      }
+      
+      const percentage = ((correctCount / idioms.length) * 100).toFixed(1);
+      const passed = finalRating.passed;
+      
+      html += `<div class="performance-rating ${finalRating.cssClass}">
+                <span class="rating-icon">${finalRating.icon}</span>
+                <span class="rating-label">${finalRating.label}</span>
+                <div class="rating-sub">${finalRating.sub}</div>
+              </div>`;
+      
+      html += `<div style="display:flex; gap:20px; margin:12px 0; font-size:1.4rem; flex-wrap:wrap; justify-content:center;">
+                  <span style="color:#a3e0a3;">✅ Correct: ${correctCount}</span>
+                  <span style="color:#ffb3b3;">❌ Wrong: ${wrongCount}</span>
+                  <span style="color:#f5e56b;">📝 Total: ${idioms.length}</span>
+                  <span style="color:#b6d0e8;">📊 Score: ${percentage}%</span>
+                </div>`;
+      
+      html += `<div style="text-align:center; margin-bottom:12px;">
+                <span class="pass-status ${passed ? 'passed' : 'failed'}">
+                  ${passed ? '✅ PASSED!' : '❌ NOT PASSED'}
+                </span>
+                <span style="color:#b6d0e8; font-size:0.9rem; margin-left:12px;">Passing Score: 40/50 (80%)</span>
+              </div>`;
+      
+      if (mistakes.length === 0) {
+        html += `<div style="background:#1f5d3b; padding:20px; border-radius:30px; font-size:1.4rem; color:white; text-align:center;">🎉 PERFECT SCORE! No mistakes. Excellent work!</div>`;
+      } else {
+        html += `<div class="mistake-list"><h4 style="color:#f5d742;">❌ Mistakes (${mistakes.length})</h4>`;
+        mistakes.forEach(m => {
+          html += `<div class="mistake-item">
+                    <strong>#${m.index+1}:</strong> ${idioms[m.index].phrase} 
+                    <span style="color:#ffb3b3;">Your answer: ${m.userAns}</span> → 
+                    <span class="correct-answer">Correct: ${m.correct}</span>
+                  </div>`;
+        });
+        html += `</div>`;
+      }
+      examResultArea.innerHTML = html;
+      examResultArea.style.display = 'block';
+      examSubmitted = true;
+      analysisPanel.style.display = 'none';
+      
+      const submitExamBtn = document.getElementById('submitExamBtn');
+      if (submitExamBtn) {
+        submitExamBtn.style.display = 'none';
+      }
+    }
+
+    // ===== TEST EVENT LISTENERS =====
+    prevBtn.addEventListener('click', () => { if (currentIndex > 0) goToTestQuestion(currentIndex - 1); });
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < idioms.length - 1) goToTestQuestion(currentIndex + 1);
+    });
+    submitAnswerBtn.addEventListener('click', handleSubmitAnswer);
+    resetBtn.addEventListener('click', resetTest);
+
+    finishBtn.addEventListener('click', function() {
+      popupOverlay.classList.remove('active');
+      showExamResults();
+    });
+
+    function resetTest() {
+      if (examCompleted || examResultArea.style.display === 'block') {
+        goToWelcome();
+      } else {
+        userAnswers = new Array(idioms.length).fill(null);
+        selectedOptionIndex = -1;
+        examSubmitted = false;
+        examResultArea.style.display = 'none';
+        popupOverlay.classList.remove('active');
+        window._examResults = null;
+        currentIndex = 0;
+        
+        const submitExamBtn = document.getElementById('submitExamBtn');
+        if (submitExamBtn) {
+          submitExamBtn.remove();
+        }
+        
+        renderTestQuestion(0);
+      }
+    }
+
+    // ===== NAVIGATION =====
+    function goToWelcome() {
+      userAnswers = new Array(idioms.length).fill(null);
+      selectedOptionIndex = -1;
+      examSubmitted = false;
+      examCompleted = false;
+      examResultArea.style.display = 'none';
+      popupOverlay.classList.remove('active');
+      window._examResults = null;
+      currentIndex = 0;
+      currentPage = 0;
+      
+      const submitExamBtn = document.getElementById('submitExamBtn');
+      if (submitExamBtn) {
+        submitExamBtn.remove();
+      }
+      
+      reviewContainer.classList.add('hidden-content');
+      reviewContainer.classList.remove('active-content');
+      testContainer.classList.add('hidden-content');
+      testContainer.classList.remove('active-content');
+      
+      progressBadge.textContent = '📚 Ready';
+      progressBadge.className = 'progress-badge welcome-badge';
+      
+      welcomeScreen.style.display = 'block';
+      userNameInput.value = '';
+      userNameInput.focus();
+    }
+
+    // ===== KEYBOARD SHORTCUTS =====
+    document.addEventListener('keydown', function(e) {
+      if (reviewContainer.classList.contains('active-content')) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        
+        if (e.key === '+' || e.key === '=') {
+          e.preventDefault();
+          if (!isPlaying && currentImg) {
+            reviewZoomImage(0.2);
+          }
+          return;
+        } else if (e.key === '-') {
+          e.preventDefault();
+          if (!isPlaying && currentImg) {
+            reviewZoomImage(-0.2);
+          }
+          return;
+        }
+        
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          if (isPlaying) return;
+          const reviewPrevBtn = document.getElementById('reviewPrevBtn');
+          if (reviewPrevBtn && !reviewPrevBtn.disabled) {
+            reviewPrevBtn.click();
+          }
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          if (isPlaying) return;
+          const reviewNextBtn = document.getElementById('reviewNextBtn');
+          if (reviewNextBtn && !reviewNextBtn.disabled) {
+            reviewNextBtn.click();
+          }
+        } else if (e.key === ' ' || e.key === 'Space' || e.key === 'Enter') {
+          e.preventDefault();
+          const audioBtn = document.getElementById('reviewAudioBtn');
+          if (audioBtn) {
+            if (isPlaying) {
+              reviewStopSpeech();
+              audioBtn.textContent = '🔊 Read ↵';
+              audioBtn.classList.remove('playing');
+            } else {
+              reviewStartSpeech();
+              audioBtn.textContent = '⏹ Stop ↵';
+              audioBtn.classList.add('playing');
+            }
+          }
+        }
+        return;
+      }
+      
+      if (testContainer.classList.contains('active-content')) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevBtn.click();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextBtn.click();
+        } else if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          if (currentIndex === idioms.length - 1) {
+            const submitExamBtn = document.getElementById('submitExamBtn');
+            if (submitExamBtn && submitExamBtn.style.display !== 'none') {
+              submitExamBtn.click();
+              return;
+            }
+          }
+          submitAnswerBtn.click();
+        }
+      }
+    });
+
+    // ===== LOAD VOICES =====
+    function loadVoices() {
+      return new Promise((resolve) => {
+        if (speechSynth.getVoices().length > 0) {
+          availableVoices = speechSynth.getVoices();
+          resolve(availableVoices);
+        } else {
+          speechSynth.onvoiceschanged = function() {
+            availableVoices = speechSynth.getVoices();
+            resolve(availableVoices);
+          };
+        }
+      });
+    }
+
+    // ===== INIT =====
+    loadVoices().then(() => {
+      // Voices are ready
+    });
+
+    setTimeout(checkMobileAudio, 500);
+
+    welcomeScreen.style.display = 'block';
+    reviewContainer.classList.add('hidden-content');
+    reviewContainer.classList.remove('active-content');
+    testContainer.classList.add('hidden-content');
+    testContainer.classList.remove('active-content');
+
+  })();
+</script>
+</body>
+</html>
